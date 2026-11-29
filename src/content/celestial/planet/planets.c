@@ -1,10 +1,10 @@
 #include "planets.h"
 
+#include "planet.h"
 #include "sphere.h"
-#include "fetcher.h"
 #include "planet_meta.h"
-#include "../camera/camera.h"
-#include "../../tools/program.h"
+#include "../../camera/camera.h"
+#include "../../../tools/program.h"
 #include <glad/glad.h>
 #include <glfw/glfw3.h>
 
@@ -44,7 +44,6 @@ void InitPlanets(Camera* camera) {
     planets.bin_tex_loc = glGetUniformLocation(planets.program, "uBinaryTexture");
 
     InitPlanetMetas();
-    InitFetcher();
 
     constexpr int res = 20;
     planets.vbo = createVBO(res);
@@ -85,8 +84,6 @@ void UpdatePlanets(float delta) {
 }
 
 void DisposePlanets() {
-    DisposeFetcher();
-
     for (int i = 0; i < PLANET_COUNT; i++) {
         DisposePlanet(&planets.arr[i]);
     }

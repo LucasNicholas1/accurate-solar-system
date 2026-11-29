@@ -1,9 +1,7 @@
 #include "scene.h"
 
-#include "planet/planet_meta.h"
-#include "planet/planet.h"
 #include "camera/camera.h"
-#include "planet/planets.h"
+#include "celestial/solar_system.h"
 
 typedef struct Scene {
     GLFWwindow* window;
@@ -16,12 +14,12 @@ void InitScene(GLFWwindow* window) {
     scene.window = window;
     scene.camera = CreateCamera(60.0f, window);
 
-    InitPlanets(&scene.camera);
+    InitSolarSystem(&scene.camera);
 }
 
 void UpdateScene(float delta) {
     UpdateCamera(&scene.camera, delta);
-    UpdatePlanets(delta);
+    UpdateSolarSystem(delta);
 }
 
 void ResizeScene(int width, int height) {
@@ -33,5 +31,5 @@ void CursorMovedScene([[maybe_unused]] float x_pos, [[maybe_unused]] float y_pos
 }
 
 void DisposeScene() {
-    DisposePlanets();
+    DisposeSolarSystem();
 }

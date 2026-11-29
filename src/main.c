@@ -20,7 +20,7 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_SAMPLES, 4);
 
-    GLFWwindow* window = glfwCreateWindow(1200, 900, "Earth", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1200, 900, "Accurate Solar System", nullptr, nullptr);
     if (!window) {
         glfwTerminate();
         return EXIT_FAILURE;
@@ -37,6 +37,10 @@ int main() {
         glfwTerminate();
         return EXIT_FAILURE;
     }
+
+    fprintf(stderr, "OpenGL: %s\n", glGetString(GL_VERSION));
+    fprintf(stderr, "GLSL: %s\n", glGetString(GL_SHADING_LANGUAGE_VERSION));
+    fprintf(stderr, "Renderer: %s\n", glGetString(GL_RENDERER));
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_MULTISAMPLE);

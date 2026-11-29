@@ -54,20 +54,23 @@ add_executable(accurate_solar_system
         src/tools/program.c
         src/content/scene.h
         src/content/scene.c
-        src/content/planet/planet.h
-        src/content/planet/planet.c
-        src/content/planet/sphere.c
-        src/content/planet/sphere.h
+        src/content/celestial/planet/planet.h
+        src/content/celestial/planet/planet.c
+        src/content/celestial/planet/sphere.c
+        src/content/celestial/planet/sphere.h
         src/content/camera/camera.c
         src/content/camera/camera.h
         src/tools/texture.c
         src/tools/texture.h
-        src/content/planet/planet_meta.c
-        src/content/planet/planet_meta.h
-        src/content/planet/planets.c
-        src/content/planet/planets.h
-        src/content/planet/fetcher.c
-        src/content/planet/fetcher.h
+        src/content/celestial/planet/planet_meta.c
+        src/content/celestial/planet/planet_meta.h
+        src/content/celestial/planet/planets.c
+        src/content/celestial/planet/planets.h
+        src/content/celestial/fetcher.c
+        src/content/celestial/fetcher.h
+        src/content/celestial/sun/sun.c
+        src/content/celestial/sun/sun.h
+        src/content/celestial/solar_system.c
 )
 
 #add_library(stbi STATIC external/stbi/src/stb_image.c)

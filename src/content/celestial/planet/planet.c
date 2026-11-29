@@ -1,9 +1,8 @@
 #include "planet.h"
 
 #include "planet_meta.h"
-#include "sphere.h"
-#include "fetcher.h"
-#include "../../tools/texture.h"
+#include "../fetcher.h"
+#include "../../../tools/texture.h"
 #include <glad/glad.h>
 #include <cglm/cglm.h>
 

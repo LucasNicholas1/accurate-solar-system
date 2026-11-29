@@ -32,7 +32,7 @@ void Reproject(Camera* camera) {
     int width, height;
     glfwGetFramebufferSize(camera->window, &width, &height);
     float aspect = (float) width / (float) height;
-    glm_perspective(camera->fov, aspect, 0.0001f, 100.0f, camera->proj);
+    glm_perspective(camera->fov, aspect, 0.0001f, 500.0f, camera->proj);
 }
 
 void UpdateCamera(Camera* camera, float delta) {

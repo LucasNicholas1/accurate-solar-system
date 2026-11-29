@@ -1,7 +1,7 @@
 #ifndef ACCURATE_SOLAR_SYSTEM_PLANETS_H
 #define ACCURATE_SOLAR_SYSTEM_PLANETS_H
 
-#include "planet.h"
+typedef struct Camera Camera;
 
 void InitPlanets(Camera* camera);
 void UpdatePlanets(float delta);

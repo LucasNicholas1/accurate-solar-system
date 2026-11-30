@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void frame(GLFWwindow* window, double* prev_time);
 static void error(int error, const char* description);
 static void framebufferSize(GLFWwindow* window, int width, int height);
 static void cursorPos(GLFWwindow* window, double x_pos, double y_pos);
@@ -49,29 +50,34 @@ int main() {
 
     double prev_time = glfwGetTime();
 
-    while (!glfwWindowShouldClose(window)) {
-        glfwPollEvents();
-
-        double curr_time = glfwGetTime();
-        float delta = (float) (curr_time - prev_time);
-        prev_time = curr_time;
-
-        constexpr float max_delta = 0.25f;
-        if (delta < max_delta) {
-            delta = max_delta;
-        }
-
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-        UpdateScene(delta);
-
-        glfwSwapBuffers(window);
-    }
-
+#ifdef __EMSCRIPTEN__
+    emscripten_set_main_loop_arg(frame, window, &prev_time, 0, 1);  // 0 = requestAnimationFrame
+#else
+    while (!glfwWindowShouldClose(window)) frame(window, &prev_time);
     DisposeScene();
     glfwTerminate();
+#endif
 
     return EXIT_SUCCESS;
+}
+
+void frame(GLFWwindow* window, double* prev_time) {
+    glfwPollEvents();
+
+    double curr_time = glfwGetTime();
+    float delta = (float) (curr_time - *prev_time);
+    *prev_time = curr_time;
+
+    constexpr float max_delta = 0.25f;
+    if (delta < max_delta) {
+        delta = max_delta;
+    }
+
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    UpdateScene(delta);
+
+    glfwSwapBuffers(window);
 }
 
 void error(int error, const char* description) {

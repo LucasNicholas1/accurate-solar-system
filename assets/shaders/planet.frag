@@ -1,5 +1,3 @@
-#version 330 core
-
 in vec3 Pos;
 in vec3 Normal;
 in vec2 UV;

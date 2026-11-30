@@ -59,9 +59,16 @@ static GLuint CreateShader(const char* path, GLenum type) {
     fclose(file);
     buffer[length] = '\0';
 
-    const GLchar* source = buffer;
+    const GLchar* contents = buffer;
 
-    glShaderSource(shader, 1, &source, nullptr);
+#ifdef __EMSCRIPTEN__
+    #define GLSL_HEADER "#version 300 es\nprecision highp float;\nprecision highp int;\n"
+#else
+    #define GLSL_HEADER "#version 330 core\n"
+#endif
+
+    const char* srcs[2] = { GLSL_HEADER, contents };
+    glShaderSource(shader, 2, srcs, nullptr);
     glCompileShader(shader);
 
     free(buffer);

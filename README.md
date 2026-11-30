@@ -17,3 +17,5 @@ Add smooth camera movement, dynamic, detailed lighting, and a starfield backgrou
 * **Languages:** C, CMake
 * **Libraries:** Glad, GLFW, Soil2, CGLM, CSpice
 
+## Showcase Video
+https://youtu.be/2jDRDDQNHv8
